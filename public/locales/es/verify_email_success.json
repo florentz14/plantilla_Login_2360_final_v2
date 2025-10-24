@@ -1,0 +1,19 @@
+{
+  "title": "¡Email Verificado!",
+  "subtitle": "Tu cuenta ha sido verificada exitosamente",
+  "welcome_message": "Bienvenido a nuestra plataforma",
+  "success_icon": "✓",
+  "continue_button": "Continuar",
+  "go_to_dashboard": "Ir al Dashboard",
+  "start_using_app": "Comenzar a usar la aplicación",
+  "next_steps": "Próximos Pasos",
+  "complete_profile": "Completar perfil",
+  "setup_preferences": "Configurar preferencias",
+  "explore_features": "Explorar características",
+  "get_help": "Obtener ayuda",
+  "contact_support": "Contactar soporte",
+  "thank_you": "¡Gracias por verificar tu email!",
+  "verification_complete": "Verificación completada",
+  "account_active": "Tu cuenta está ahora activa",
+  "enjoy_platform": "Disfruta usando nuestra plataforma"
+}

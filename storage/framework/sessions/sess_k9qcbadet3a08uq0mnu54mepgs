@@ -1,0 +1,1 @@
+_flash_messages|a:2:{s:3:"new";a:1:{s:5:"error";s:36:"An error occurred. Please try again.";}s:3:"old";a:0:{}}_csrf_token|s:64:"49be75bbe4b9f6aa046bd9ca43183fcf7ca0f8af1526ef94f8729418106243e4";_session_meta|a:5:{s:10:"created_at";i:1758303790;s:13:"last_activity";i:1758303790;s:14:"regenerated_at";i:1758303790;s:10:"ip_address";s:3:"::1";s:10:"user_agent";s:10:"curl/8.7.1";}

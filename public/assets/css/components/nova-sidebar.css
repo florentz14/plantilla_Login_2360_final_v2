@@ -1,0 +1,95 @@
+/* ===== NOVA SIDEBAR - TAILWIND CSS ===== */
+/* Sidebar moderno usando solo Tailwind CSS */
+/* Version: 4.0.0 | Author: Florentino Baez - TAILWIND VERSION */
+/* Todas las clases están definidas en el HTML usando Tailwind CSS */
+
+/* Variables CSS para compatibilidad con componentes existentes */
+:root {
+  --sidebar-width: 16rem; /* 256px - w-64 */
+  --sidebar-collapsed-width: 4rem; /* 64px - w-16 */
+  --sidebar-bg: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+  --sidebar-border: rgba(255, 255, 255, 0.1);
+  --sidebar-text: rgba(255, 255, 255, 0.9);
+  --sidebar-text-muted: rgba(255, 255, 255, 0.7);
+  --sidebar-hover: rgba(255, 255, 255, 0.1);
+  --sidebar-active: #ffffff;
+  --sidebar-active-bg: rgba(255, 255, 255, 0.15);
+  --sidebar-transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+  --sidebar-shadow: 0 0 20px rgba(0, 0, 0, 0.1);
+}
+
+/* Estilos mínimos para compatibilidad con Alpine.js */
+.nova-sidebar {
+  /* Todas las clases están en el HTML con Tailwind CSS */
+}
+
+/* Scrollbar personalizado para el sidebar */
+.nova-sidebar::-webkit-scrollbar {
+  width: 4px;
+}
+
+.nova-sidebar::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+.nova-sidebar::-webkit-scrollbar-thumb {
+  background: rgba(255, 255, 255, 0.2);
+  border-radius: 2px;
+}
+
+.nova-sidebar::-webkit-scrollbar-thumb:hover {
+  background: rgba(255, 255, 255, 0.3);
+}
+
+/* Animaciones suaves */
+@keyframes slideInLeft {
+  from {
+    transform: translateX(-100%);
+    opacity: 0;
+  }
+  to {
+    transform: translateX(0);
+    opacity: 1;
+  }
+}
+
+.nova-sidebar {
+  animation: slideInLeft 0.3s ease-out;
+}
+
+/* Dark Mode */
+[data-theme="dark"] .nova-sidebar {
+  --sidebar-bg: linear-gradient(135deg, #1e1b4b 0%, #581c87 100%);
+  --sidebar-border: rgba(255, 255, 255, 0.15);
+  --sidebar-shadow: 0 0 20px rgba(0, 0, 0, 0.3);
+}
+
+/* Asegurar que no haya conflictos con Bootstrap */
+.nova-sidebar * {
+  box-sizing: border-box;
+}
+
+/* Overlay para móvil */
+.sidebar-overlay {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: rgba(0, 0, 0, 0.5);
+  z-index: 40;
+  opacity: 0;
+  visibility: hidden;
+  transition: all 0.3s ease;
+}
+
+.sidebar-overlay.show {
+  opacity: 1;
+  visibility: visible;
+}
+
+@media (min-width: 1024px) {
+  .sidebar-overlay {
+    display: none;
+  }
+}

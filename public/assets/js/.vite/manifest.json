@@ -1,0 +1,74 @@
+{
+  "__commonjsHelpers.Cpj98o6Y.js": {
+    "file": "assets/js/_commonjsHelpers.Cpj98o6Y.js",
+    "name": "_commonjsHelpers"
+  },
+  "_browser-ponyfill.xVbE57sO.js": {
+    "file": "assets/js/browser-ponyfill.xVbE57sO.js",
+    "name": "browser-ponyfill",
+    "isDynamicEntry": true,
+    "imports": [
+      "__commonjsHelpers.Cpj98o6Y.js"
+    ]
+  },
+  "src/assets/js/alpine-init.js": {
+    "file": "assets/js/alpine.js",
+    "name": "alpine",
+    "src": "src/assets/js/alpine-init.js",
+    "isEntry": true
+  },
+  "src/assets/js/aos-init.js": {
+    "file": "assets/js/aos.js",
+    "name": "aos",
+    "src": "src/assets/js/aos-init.js",
+    "isEntry": true,
+    "imports": [
+      "__commonjsHelpers.Cpj98o6Y.js"
+    ]
+  },
+  "src/assets/js/axios-init.js": {
+    "file": "assets/js/axios.js",
+    "name": "axios",
+    "src": "src/assets/js/axios-init.js",
+    "isEntry": true
+  },
+  "src/assets/js/date-fns-init.js": {
+    "file": "assets/js/dateFns.js",
+    "name": "dateFns",
+    "src": "src/assets/js/date-fns-init.js",
+    "isEntry": true
+  },
+  "src/assets/js/firenzei-select-init.js": {
+    "file": "assets/js/firenzeiSelect.js",
+    "name": "firenzeiSelect",
+    "src": "src/assets/js/firenzei-select-init.js",
+    "isEntry": true
+  },
+  "src/assets/js/flatpickr-init.js": {
+    "file": "assets/js/flatpickr.js",
+    "name": "flatpickr",
+    "src": "src/assets/js/flatpickr-init.js",
+    "isEntry": true,
+    "css": [
+      "assets/css/flatpickr.css"
+    ]
+  },
+  "src/assets/js/i18n.js": {
+    "file": "assets/js/i18n.js",
+    "name": "i18n",
+    "src": "src/assets/js/i18n.js",
+    "isEntry": true,
+    "dynamicImports": [
+      "_browser-ponyfill.xVbE57sO.js"
+    ]
+  },
+  "src/assets/js/sweetalert2-init.js": {
+    "file": "assets/js/sweetalert.js",
+    "name": "sweetalert",
+    "src": "src/assets/js/sweetalert2-init.js",
+    "isEntry": true,
+    "imports": [
+      "__commonjsHelpers.Cpj98o6Y.js"
+    ]
+  }
+}

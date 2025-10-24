@@ -1,0 +1,19 @@
+{
+  "title": "Email Verified!",
+  "subtitle": "Your account has been verified successfully",
+  "welcome_message": "Welcome to our platform",
+  "success_icon": "✓",
+  "continue_button": "Continue",
+  "go_to_dashboard": "Go to Dashboard",
+  "start_using_app": "Start using the application",
+  "next_steps": "Next Steps",
+  "complete_profile": "Complete profile",
+  "setup_preferences": "Setup preferences",
+  "explore_features": "Explore features",
+  "get_help": "Get help",
+  "contact_support": "Contact support",
+  "thank_you": "Thank you for verifying your email!",
+  "verification_complete": "Verification complete",
+  "account_active": "Your account is now active",
+  "enjoy_platform": "Enjoy using our platform"
+}

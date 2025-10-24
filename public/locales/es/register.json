@@ -1,0 +1,47 @@
+{
+  "nombre": {
+    "required": "El nombre es requerido",
+    "min_length": "El nombre debe tener al menos 2 caracteres",
+    "max_length": "El nombre no puede exceder 50 caracteres",
+    "invalid_characters": "El nombre solo puede contener letras, espacios, guiones y apostrofes",
+    "must_have_letters": "El nombre debe contener al menos una letra"
+  },
+  "apellido": {
+    "required": "El apellido es requerido",
+    "min_length": "El apellido debe tener al menos 2 caracteres",
+    "max_length": "El apellido no puede exceder 50 caracteres",
+    "invalid_characters": "El apellido solo puede contener letras, espacios, guiones y apostrofes",
+    "must_have_letters": "El apellido debe contener al menos una letra"
+  },
+  "email": {
+    "required": "El correo electrónico es requerido",
+    "invalid": "El correo electrónico no es válido",
+    "max_length": "El correo electrónico no puede exceder 100 caracteres"
+  },
+  "password": {
+    "required": "La contraseña es requerida",
+    "min_length": "La contraseña debe tener al menos 8 caracteres",
+    "max_length": "La contraseña no puede exceder 100 caracteres"
+  },
+  "password_confirmation": {
+    "required": "La confirmación de contraseña es requerida",
+    "min_length": "La confirmación de contraseña debe tener al menos 8 caracteres",
+    "must_match": "Las contraseñas no coinciden"
+  },
+  "telefono": {
+    "invalid_format": "El teléfono solo puede contener números, espacios, guiones y paréntesis"
+  },
+  "fecha_nac": {
+    "invalid_date": "La fecha de nacimiento no es válida",
+    "future_date": "La fecha de nacimiento no puede ser futura"
+  },
+  "sexo": {
+    "invalid": "Selecciona un sexo válido"
+  },
+  "estado_civil": {
+    "invalid": "Selecciona un estado civil válido"
+  },
+  "terms": {
+    "required": "Debes aceptar los términos y condiciones"
+  }
+}

@@ -1,0 +1,18 @@
+/* Layout CSS - Estilos básicos para el layout principal */
+
+/* Transiciones suaves para el sidebar */
+.sidebar-transition {
+  transition: width 0.3s ease-in-out;
+}
+
+/* Ajustes específicos para el contenido principal */
+.main-content {
+  min-height: calc(100vh - 4rem); /* Altura total menos navbar */
+}
+
+/* Responsive adjustments */
+@media (max-width: 1023px) {
+  .main-content {
+    min-height: calc(100vh - 3.5rem);
+  }
+}

@@ -1,0 +1,422 @@
+/* ===== ESTILOS ESPECÍFICOS PARA LOGIN ===== */
+
+/* Fondo del Acuario */
+.login-container {
+  background: linear-gradient(135deg,
+    #0066cc 0%,
+    #004499 25%,
+    #003366 50%,
+    #002244 75%,
+    #001122 100%);
+  position: relative;
+  overflow: hidden;
+}
+
+.login-container::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 20'%3E%3Cpath d='M0 10 Q25 0 50 10 T100 10 V20 H0 Z' fill='rgba(255,255,255,0.03)'/%3E%3C/svg%3E") repeat-x;
+  animation: wave 20s linear infinite;
+  opacity: 0.6;
+  z-index: 1;
+}
+
+/* Ondas de agua */
+.water-wave {
+  position: absolute;
+  width: 200%;
+  height: 200%;
+  background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 20'%3E%3Cpath d='M0 10 Q25 0 50 10 T100 10 V20 H0 Z' fill='rgba(255,255,255,0.03)'/%3E%3C/svg%3E") repeat-x;
+  animation: wave 20s linear infinite;
+  opacity: 0.6;
+  z-index: 1;
+}
+
+.water-wave:nth-child(2) {
+  background-size: 150px 30px;
+  animation: wave 15s linear infinite reverse;
+  opacity: 0.4;
+  top: 10px;
+}
+
+.water-wave:nth-child(3) {
+  background-size: 200px 25px;
+  animation: wave 25s linear infinite;
+  opacity: 0.3;
+  top: -20px;
+}
+
+@keyframes wave {
+  0% { transform: translateX(-50%); }
+  100% { transform: translateX(-25%); }
+}
+
+/* Burbujas flotantes */
+.bubble {
+  position: absolute;
+  border-radius: 50%;
+  background: radial-gradient(circle at 30% 30%, rgba(255, 255, 255, 0.8), rgba(255, 255, 255, 0.1));
+  animation: float-up linear infinite;
+  opacity: 0.7;
+  z-index: 1;
+}
+
+.bubble:nth-child(1) {
+  width: 20px;
+  height: 20px;
+  left: 10%;
+  animation-duration: 8s;
+  animation-delay: 0s;
+}
+
+.bubble:nth-child(2) {
+  width: 15px;
+  height: 15px;
+  left: 20%;
+  animation-duration: 6s;
+  animation-delay: 2s;
+}
+
+.bubble:nth-child(3) {
+  width: 25px;
+  height: 25px;
+  left: 80%;
+  animation-duration: 9s;
+  animation-delay: 1s;
+}
+
+.bubble:nth-child(4) {
+  width: 12px;
+  height: 12px;
+  left: 70%;
+  animation-duration: 7s;
+  animation-delay: 3s;
+}
+
+.bubble:nth-child(5) {
+  width: 18px;
+  height: 18px;
+  left: 30%;
+  animation-duration: 10s;
+  animation-delay: 4s;
+}
+
+.bubble:nth-child(6) {
+  width: 22px;
+  height: 22px;
+  left: 90%;
+  animation-duration: 8.5s;
+  animation-delay: 0.5s;
+}
+
+@keyframes float-up {
+  0% {
+    bottom: -100px;
+    opacity: 0;
+    transform: translateX(0) scale(0.8);
+  }
+  10% { opacity: 0.7; }
+  90% { opacity: 0.7; }
+  100% {
+    bottom: 100vh;
+    opacity: 0;
+    transform: translateX(20px) scale(1.1);
+  }
+}
+
+/* Efecto de refracción de luz */
+.light-rays {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background:
+    radial-gradient(ellipse at 20% 10%, rgba(255, 255, 255, 0.1) 0%, transparent 50%),
+    radial-gradient(ellipse at 80% 20%, rgba(255, 255, 255, 0.08) 0%, transparent 50%),
+    radial-gradient(ellipse at 60% 5%, rgba(255, 255, 255, 0.06) 0%, transparent 40%);
+  animation: shimmer 12s ease-in-out infinite;
+  z-index: 1;
+}
+
+@keyframes shimmer {
+  0%, 100% {
+    opacity: 0.6;
+    transform: scale(1);
+  }
+  50% {
+    opacity: 1;
+    transform: scale(1.1);
+  }
+}
+
+/* Partículas flotantes */
+.floating-particle {
+  position: absolute;
+  width: 4px;
+  height: 4px;
+  background: rgba(255, 255, 255, 0.6);
+  border-radius: 50%;
+  animation: particle-float linear infinite;
+  z-index: 1;
+}
+
+.floating-particle:nth-child(1) {
+  left: 15%;
+  animation-duration: 12s;
+  animation-delay: 0s;
+}
+
+.floating-particle:nth-child(2) {
+  left: 85%;
+  animation-duration: 15s;
+  animation-delay: 3s;
+}
+
+.floating-particle:nth-child(3) {
+  left: 45%;
+  animation-duration: 18s;
+  animation-delay: 6s;
+}
+
+@keyframes particle-float {
+  0% {
+    bottom: -10px;
+    opacity: 0;
+    transform: translateX(0) rotate(0deg);
+  }
+  10% { opacity: 1; }
+  90% { opacity: 1; }
+  100% {
+    bottom: 100vh;
+    opacity: 0;
+    transform: translateX(30px) rotate(360deg);
+  }
+}
+
+/* Tarjeta específica del login */
+.login-card {
+  background: rgba(255, 255, 255, 0.95);
+  width: 100%;
+  max-width: 500px;
+  backdrop-filter: blur(10px);
+  border: 1px solid rgba(255, 255, 255, 0.8);
+  box-shadow: 0 20px 40px rgba(0, 0, 0, 0.3), 
+              0 0 0 1px rgba(0, 0, 0, 0.05), 
+              inset 0 1px 0 rgba(255, 255, 255, 0.9);
+  animation: login-card-enter 0.8s ease-out, login-card-float 6s ease-in-out infinite 0.8s;
+}
+
+@keyframes login-card-enter {
+  from {
+    opacity: 0;
+    transform: translateY(30px) scale(0.95);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+@keyframes login-card-float {
+  0%, 100% { transform: translateY(0px); }
+  50% { transform: translateY(-8px); }
+}
+
+.login-card:hover {
+  transform: translateY(-5px);
+  box-shadow: 0 25px 50px rgba(0, 0, 0, 0.4);
+}
+
+/* Título específico del login */
+.login-header h1 {
+  color: #1f2937;
+  text-shadow: none;
+  animation: login-title-glow 3s ease-in-out infinite;
+}
+
+@keyframes login-title-glow {
+  0%, 100% { 
+    text-shadow: 0 4px 20px rgba(0, 0, 0, 0.3), 0 0 30px rgba(59, 130, 246, 0.1); 
+  }
+  50% { 
+    text-shadow: 0 4px 20px rgba(0, 0, 0, 0.3), 0 0 40px rgba(59, 130, 246, 0.2); 
+  }
+}
+
+/* Inputs específicos del login */
+.login-form-control {
+  background: rgba(249, 250, 251, 0.8);
+  border: 1px solid #d1d5db;
+  color: #1f2937;
+  backdrop-filter: none;
+}
+
+.login-form-control::placeholder {
+  color: #9ca3af;
+}
+
+.login-form-control:focus {
+  background: #ffffff;
+  border-color: #3b82f6;
+  box-shadow: 0 0 0 3px rgba(59, 130, 246, 0.1);
+}
+
+/* Select específico del login */
+.login-form-control select,
+select.login-form-control {
+  background: rgba(249, 250, 251, 0.8);
+  border: 1px solid #d1d5db;
+  color: #1f2937;
+  background-image: url("data:image/svg+xml;charset=UTF-8,%3csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%236b7280' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3e%3cpolyline points='6,9 12,15 18,9'%3e%3c/polyline%3e%3c/svg%3e");
+}
+
+.login-form-control select:focus,
+select.login-form-control:focus {
+  background: #ffffff;
+  border-color: #3b82f6;
+  box-shadow: 0 0 0 3px rgba(59, 130, 246, 0.1);
+}
+
+.login-form-control select option,
+select.login-form-control option {
+  background: #ffffff;
+  color: #1f2937;
+  padding: 8px 12px;
+}
+
+/* Labels específicos del login */
+.login-form-label {
+  color: #374151;
+  text-shadow: none;
+}
+
+.login-header p {
+  color: #6b7280;
+  text-shadow: none;
+}
+
+.login-checkbox-label {
+  color: #374151;
+  text-shadow: none;
+}
+
+.login-link {
+  color: #3b82f6;
+  text-shadow: none;
+}
+
+.login-link:hover {
+  color: #1d4ed8;
+}
+
+/* Botón específico del login */
+.login-btn-primary {
+  background: #3b82f6;
+  color: white;
+  border: 2px solid #3b82f6;
+}
+
+.login-btn-primary:hover:not(:disabled) {
+  background: #2563eb;
+  border-color: #2563eb;
+  color: white;
+}
+
+.login-btn-primary:disabled {
+  background: #9ca3af;
+  border-color: #9ca3af;
+  color: white;
+}
+
+/* Toggle de contraseña específico del login */
+.login-password-toggle {
+  color: #6b7280;
+  background: rgba(255, 255, 255, 0.8);
+  border: 1px solid #d1d5db;
+}
+
+.login-password-toggle:hover {
+  color: #374151;
+  background: rgba(255, 255, 255, 0.9);
+}
+
+/* Checkbox específico del login */
+.login-checkbox {
+  background: rgba(255, 255, 255, 0.8);
+  border: 2px solid #d1d5db;
+}
+
+.login-checkbox:checked {
+  background: #3b82f6;
+  border-color: #3b82f6;
+}
+
+/* Mensajes de error específicos del login */
+.login-error-message {
+  color: #ef4444;
+  background: rgba(254, 226, 226, 0.8);
+  border: 1px solid #fecaca;
+  border-radius: 8px;
+  padding: 8px 12px;
+  margin-top: 8px;
+}
+
+/* Botón secundario específico del login */
+.login-btn-secondary {
+  background: transparent;
+  color: #6b7280;
+  border: 2px solid #e5e7eb;
+  padding: 12px 24px;
+  border-radius: 12px;
+  font-weight: 500;
+  transition: all 0.3s ease;
+  width: 100%;
+  text-align: center;
+}
+
+.login-btn-secondary:hover {
+  background: #f9fafb;
+  border-color: #d1d5db;
+  color: #374151;
+}
+
+.login-btn-secondary span {
+  color: #3b82f6;
+  font-weight: 600;
+}
+
+/* Footer de seguridad específico del login */
+.auth-security-footer {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  margin-top: 24px;
+  padding: 16px;
+  background: rgba(16, 185, 129, 0.05);
+  border: 1px solid rgba(16, 185, 129, 0.2);
+  border-radius: 12px;
+  color: #059669;
+  font-size: 0.875rem;
+  font-weight: 500;
+}
+
+.auth-security-footer i {
+  font-size: 1rem;
+}
+
+/* Estados de validación específicos del login */
+.login-form-control.is-invalid {
+  border-color: #ef4444;
+  box-shadow: 0 0 0 3px rgba(239, 68, 68, 0.1);
+}
+
+.login-form-control.is-valid {
+  border-color: #10b981;
+  box-shadow: 0 0 0 3px rgba(16, 185, 129, 0.1);
+}

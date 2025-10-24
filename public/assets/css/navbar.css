@@ -1,0 +1,46 @@
+/* Estilos del Navbar - Glass Effect */
+/* Este archivo contiene los estilos del navbar para evitar que se pierdan */
+
+/* Header con efecto glass y gradiente hermoso */
+header.glass-effect {
+    background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+    backdrop-filter: blur(10px);
+    border: 1px solid rgba(255, 255, 255, 0.2);
+}
+
+/* Footer con efecto glass y gradiente hermoso */
+footer.glass-effect {
+    background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+    backdrop-filter: blur(10px);
+    border: 1px solid rgba(255, 255, 255, 0.2);
+}
+
+/* Efectos adicionales para el navbar */
+header.glass-effect .text-white {
+    color: white !important;
+}
+
+header.glass-effect .hover\:bg-white\/20:hover {
+    background-color: rgba(255, 255, 255, 0.2) !important;
+}
+
+header.glass-effect .hover\:text-blue-300:hover {
+    color: #93c5fd !important;
+}
+
+/* Transiciones suaves */
+header.glass-effect,
+footer.glass-effect {
+    transition: all 0.3s ease-in-out;
+}
+
+/* Responsive adjustments */
+@media (max-width: 768px) {
+    header.glass-effect {
+        backdrop-filter: blur(8px);
+    }
+    
+    footer.glass-effect {
+        backdrop-filter: blur(8px);
+    }
+}

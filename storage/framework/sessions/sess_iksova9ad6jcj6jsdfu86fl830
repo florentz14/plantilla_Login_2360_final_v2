@@ -1,0 +1,1 @@
+auth_user|a:7:{s:2:"id";i:13;s:6:"nombre";s:5:"Admin";s:8:"apellido";s:4:"Test";s:5:"email";s:17:"admin@example.com";s:5:"nivel";s:1:"1";s:6:"activo";b:1;s:16:"email_verificado";b:1;}

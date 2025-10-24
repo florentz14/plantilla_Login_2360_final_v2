@@ -1,0 +1,12 @@
+{
+  "email": {
+    "required": "L'e-mail est requis",
+    "invalid": "E-mail invalide",
+    "max_length": "L'e-mail ne peut pas dépasser 100 caractères"
+  },
+  "password": {
+    "required": "Le mot de passe est requis",
+    "min_length": "Le mot de passe doit contenir au moins 2 caractères",
+    "max_length": "Le mot de passe ne peut pas dépasser 100 caractères"
+  }
+}

@@ -1,0 +1,23 @@
+SortableJS Local Installation
+============================
+
+Version: 1.15.0
+Downloaded: 2024-09-29
+Size: 44,136 bytes (43.1 KB)
+Source: https://cdn.jsdelivr.net/npm/sortablejs@1.15.0/Sortable.min.js
+
+Features:
+- Lightweight drag and drop library
+- Touch support for mobile devices
+- Smooth animations and transitions
+- No dependencies
+- MIT License
+
+Usage:
+- Loaded globally in main.php layout
+- Available as window.Sortable
+- Helper functions in sortable-helper.js
+- Styles in sortable.css
+
+Documentation: https://sortablejs.github.io/Sortable/
+GitHub: https://github.com/SortableJS/Sortable

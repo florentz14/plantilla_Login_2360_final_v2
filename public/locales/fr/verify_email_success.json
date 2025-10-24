@@ -1,0 +1,19 @@
+{
+  "title": "E-mail vérifié !",
+  "subtitle": "Votre compte a été vérifié avec succès",
+  "welcome_message": "Bienvenue sur notre plateforme",
+  "success_icon": "✓",
+  "continue_button": "Continuer",
+  "go_to_dashboard": "Aller au tableau de bord",
+  "start_using_app": "Commencer à utiliser l'application",
+  "next_steps": "Prochaines étapes",
+  "complete_profile": "Compléter le profil",
+  "setup_preferences": "Configurer les préférences",
+  "explore_features": "Explorer les fonctionnalités",
+  "get_help": "Obtenir de l'aide",
+  "contact_support": "Contacter le support",
+  "thank_you": "Merci d'avoir vérifié votre e-mail !",
+  "verification_complete": "Vérification terminée",
+  "account_active": "Votre compte est maintenant actif",
+  "enjoy_platform": "Profitez de notre plateforme"
+}

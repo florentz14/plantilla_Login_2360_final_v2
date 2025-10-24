@@ -1,0 +1,23 @@
+{
+  "title": "Verification Error",
+  "subtitle": "Could not verify your email",
+  "error_icon": "✗",
+  "invalid_token": "Invalid token",
+  "token_expired": "Token expired",
+  "email_not_found": "Email not found",
+  "account_already_verified": "Account already verified",
+  "verification_failed": "Verification failed",
+  "try_again": "Try again",
+  "request_new_verification": "Request new verification",
+  "contact_support": "Contact support",
+  "back_to_login": "Back to login",
+  "error_message": "An error occurred while verifying your email",
+  "possible_causes": "Possible causes:",
+  "token_expired_list": "• The link has expired",
+  "token_used_list": "• The link has already been used",
+  "invalid_link_list": "• The link is invalid",
+  "support_message": "If you continue to have problems, contact our support team",
+  "resend_verification": "Resend verification",
+  "check_email_spam": "Check your spam folder",
+  "manual_verification": "Manual verification required"
+}

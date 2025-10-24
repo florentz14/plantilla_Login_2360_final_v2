@@ -1,0 +1,982 @@
+<!DOCTYPE html>
+<html lang="es">
+
+    <head>
+        <meta charset="UTF-8">
+        <meta name="viewport" content="width=device-width, initial-scale=1.0">
+        <title>Iniciar Sesión - NovaSolutions</title>
+        <link href="https://cdnjs.cloudflare.com/ajax/libs/bootstrap-icons/1.10.0/font/bootstrap-icons.min.css"
+            rel="stylesheet">
+        <style>
+            * {
+                margin: 0;
+                padding: 0;
+                box-sizing: border-box;
+            }
+
+            body {
+                font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+                overflow: hidden;
+                height: 100vh;
+                position: relative;
+            }
+
+            /* Efecto de Acuario - Fondo Animado */
+            .aquarium-background {
+                position: fixed;
+                top: 0;
+                left: 0;
+                width: 100%;
+                height: 100%;
+                background: linear-gradient(135deg,
+                        #0066cc 0%,
+                        #004499 25%,
+                        #003366 50%,
+                        #002244 75%,
+                        #001122 100%);
+                z-index: -3;
+            }
+
+            /* Ondas de agua */
+            .water-wave {
+                position: absolute;
+                width: 200%;
+                height: 200%;
+                background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 20'%3E%3Cpath d='M0 10 Q25 0 50 10 T100 10 V20 H0 Z' fill='rgba(255,255,255,0.03)'/%3E%3C/svg%3E") repeat-x;
+                animation: wave 20s linear infinite;
+                opacity: 0.6;
+            }
+
+            .water-wave:nth-child(2) {
+                background-size: 150px 30px;
+                animation: wave 15s linear infinite reverse;
+                opacity: 0.4;
+                top: 10px;
+            }
+
+            .water-wave:nth-child(3) {
+                background-size: 200px 25px;
+                animation: wave 25s linear infinite;
+                opacity: 0.3;
+                top: -20px;
+            }
+
+            @keyframes wave {
+                0% {
+                    transform: translateX(-50%);
+                }
+
+                100% {
+                    transform: translateX(-25%);
+                }
+            }
+
+            /* Burbujas flotantes */
+            .bubble {
+                position: absolute;
+                border-radius: 50%;
+                background: radial-gradient(circle at 30% 30%, rgba(255, 255, 255, 0.8), rgba(255, 255, 255, 0.1));
+                animation: float-up linear infinite;
+                opacity: 0.7;
+            }
+
+            .bubble:nth-child(1) {
+                width: 20px;
+                height: 20px;
+                left: 10%;
+                animation-duration: 8s;
+                animation-delay: 0s;
+            }
+
+            .bubble:nth-child(2) {
+                width: 15px;
+                height: 15px;
+                left: 20%;
+                animation-duration: 6s;
+                animation-delay: 2s;
+            }
+
+            .bubble:nth-child(3) {
+                width: 25px;
+                height: 25px;
+                left: 80%;
+                animation-duration: 9s;
+                animation-delay: 1s;
+            }
+
+            .bubble:nth-child(4) {
+                width: 12px;
+                height: 12px;
+                left: 70%;
+                animation-duration: 7s;
+                animation-delay: 3s;
+            }
+
+            .bubble:nth-child(5) {
+                width: 18px;
+                height: 18px;
+                left: 30%;
+                animation-duration: 10s;
+                animation-delay: 4s;
+            }
+
+            .bubble:nth-child(6) {
+                width: 22px;
+                height: 22px;
+                left: 90%;
+                animation-duration: 8.5s;
+                animation-delay: 0.5s;
+            }
+
+            @keyframes float-up {
+                0% {
+                    bottom: -100px;
+                    opacity: 0;
+                    transform: translateX(0) scale(0.8);
+                }
+
+                10% {
+                    opacity: 0.7;
+                }
+
+                90% {
+                    opacity: 0.7;
+                }
+
+                100% {
+                    bottom: 100vh;
+                    opacity: 0;
+                    transform: translateX(20px) scale(1.1);
+                }
+            }
+
+            /* Efecto de refracción de luz */
+            .light-rays {
+                position: absolute;
+                top: 0;
+                left: 0;
+                width: 100%;
+                height: 100%;
+                background:
+                    radial-gradient(ellipse at 20% 10%, rgba(255, 255, 255, 0.1) 0%, transparent 50%),
+                    radial-gradient(ellipse at 80% 20%, rgba(255, 255, 255, 0.08) 0%, transparent 50%),
+                    radial-gradient(ellipse at 60% 5%, rgba(255, 255, 255, 0.06) 0%, transparent 40%);
+                animation: shimmer 12s ease-in-out infinite;
+            }
+
+            @keyframes shimmer {
+
+                0%,
+                100% {
+                    opacity: 0.6;
+                    transform: scale(1);
+                }
+
+                50% {
+                    opacity: 1;
+                    transform: scale(1.1);
+                }
+            }
+
+            /* Contenedor principal con efecto cristal */
+            .auth-container {
+                position: relative;
+                z-index: 10;
+                min-height: 100vh;
+                display: flex;
+                align-items: center;
+                justify-content: center;
+                padding: 20px;
+                backdrop-filter: blur(2px);
+            }
+
+            /* Tarjeta del formulario con efecto glassmorphism */
+            .auth-card {
+                background: rgba(255, 255, 255, 0.1);
+                backdrop-filter: blur(15px);
+                border: 1px solid rgba(255, 255, 255, 0.2);
+                border-radius: 24px;
+                padding: 40px;
+                width: 100%;
+                max-width: 420px;
+                box-shadow:
+                    0 20px 40px rgba(0, 0, 0, 0.3),
+                    0 0 0 1px rgba(255, 255, 255, 0.1),
+                    inset 0 1px 0 rgba(255, 255, 255, 0.2);
+                position: relative;
+                overflow: hidden;
+                animation: card-float 6s ease-in-out infinite;
+            }
+
+            @keyframes card-float {
+
+                0%,
+                100% {
+                    transform: translateY(0px);
+                }
+
+                50% {
+                    transform: translateY(-10px);
+                }
+            }
+
+            /* Efecto de ondulación en la tarjeta */
+            .auth-card::before {
+                content: '';
+                position: absolute;
+                top: 0;
+                left: 0;
+                right: 0;
+                bottom: 0;
+                background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Cpath d='M0 50 Q25 40 50 50 T100 50 V100 H0 Z' fill='rgba(255,255,255,0.02)'/%3E%3C/svg%3E") repeat;
+                background-size: 200px 100px;
+                animation: card-wave 20s linear infinite;
+                pointer-events: none;
+            }
+
+            @keyframes card-wave {
+                0% {
+                    transform: translateX(-50px);
+                }
+
+                100% {
+                    transform: translateX(50px);
+                }
+            }
+
+            /* Header del formulario */
+            .auth-header {
+                text-align: center;
+                margin-bottom: 30px;
+            }
+
+            .auth-header h1 {
+                font-size: 2.5rem;
+                font-weight: 700;
+                color: white;
+                margin-bottom: 12px;
+                text-shadow: 0 4px 20px rgba(0, 0, 0, 0.3);
+                animation: title-glow 3s ease-in-out infinite;
+            }
+
+            @keyframes title-glow {
+
+                0%,
+                100% {
+                    text-shadow: 0 4px 20px rgba(0, 0, 0, 0.3), 0 0 30px rgba(255, 255, 255, 0.1);
+                }
+
+                50% {
+                    text-shadow: 0 4px 20px rgba(0, 0, 0, 0.3), 0 0 40px rgba(255, 255, 255, 0.2);
+                }
+            }
+
+            .auth-header p {
+                color: rgba(255, 255, 255, 0.8);
+                font-size: 1rem;
+                margin: 0;
+            }
+
+            .auth-header a {
+                color: rgba(255, 255, 255, 0.9);
+                text-decoration: none;
+                font-weight: 600;
+                transition: all 0.3s ease;
+            }
+
+            .auth-header a:hover {
+                color: white;
+                text-shadow: 0 0 10px rgba(255, 255, 255, 0.3);
+            }
+
+            /* Grupos de formulario */
+            .auth-form-group {
+                margin-bottom: 24px;
+            }
+
+            .auth-form-label {
+                display: block;
+                margin-bottom: 8px;
+                color: rgba(255, 255, 255, 0.9);
+                font-weight: 600;
+                font-size: 0.95rem;
+            }
+
+            .text-red-500 {
+                color: #ff6b6b;
+            }
+
+            /* Campos de entrada */
+            .auth-form-control {
+                width: 100%;
+                padding: 16px 20px;
+                border: 2px solid rgba(255, 255, 255, 0.2);
+                border-radius: 16px;
+                background: rgba(255, 255, 255, 0.1);
+                color: white;
+                font-size: 1rem;
+                backdrop-filter: blur(10px);
+                transition: all 0.3s ease;
+                position: relative;
+            }
+
+            .auth-form-control::placeholder {
+                color: rgba(255, 255, 255, 0.5);
+            }
+
+            .auth-form-control:focus {
+                outline: none;
+                border-color: rgba(255, 255, 255, 0.6);
+                background: rgba(255, 255, 255, 0.15);
+                box-shadow:
+                    0 0 0 3px rgba(255, 255, 255, 0.1),
+                    0 8px 25px rgba(0, 0, 0, 0.2);
+                transform: translateY(-2px);
+            }
+
+            .auth-form-control.is-invalid {
+                border-color: #ff6b6b;
+                box-shadow: 0 0 0 3px rgba(255, 107, 107, 0.2);
+            }
+
+            /* Contenedor de contraseña */
+            .relative {
+                position: relative;
+            }
+
+            .auth-password-toggle {
+                position: absolute;
+                right: 16px;
+                top: 50%;
+                transform: translateY(-50%);
+                background: none;
+                border: none;
+                color: rgba(255, 255, 255, 0.6);
+                cursor: pointer;
+                font-size: 1.2rem;
+                transition: all 0.3s ease;
+                z-index: 5;
+            }
+
+            .auth-password-toggle:hover {
+                color: white;
+                transform: translateY(-50%) scale(1.1);
+            }
+
+            /* Mensajes de error */
+            .auth-error-message {
+                margin-top: 8px;
+                font-size: 0.875rem;
+                font-weight: 500;
+                color: #ff6b6b;
+                display: flex;
+                align-items: center;
+                animation: error-bounce 0.3s ease-out;
+            }
+
+            @keyframes error-bounce {
+                0% {
+                    opacity: 0;
+                    transform: translateY(-10px);
+                }
+
+                100% {
+                    opacity: 1;
+                    transform: translateY(0);
+                }
+            }
+
+            /* Fila del formulario */
+            .auth-form-row {
+                display: flex;
+                justify-content: space-between;
+                align-items: center;
+                margin-bottom: 24px;
+                flex-wrap: wrap;
+                gap: 12px;
+            }
+
+            /* Checkbox */
+            .auth-checkbox-group {
+                display: flex;
+                align-items: center;
+                gap: 8px;
+            }
+
+            .auth-checkbox {
+                width: 18px;
+                height: 18px;
+                border: 2px solid rgba(255, 255, 255, 0.3);
+                border-radius: 4px;
+                background: rgba(255, 255, 255, 0.1);
+                cursor: pointer;
+            }
+
+            .auth-checkbox:checked {
+                background: rgba(255, 255, 255, 0.8);
+                border-color: white;
+            }
+
+            .auth-checkbox-label {
+                color: rgba(255, 255, 255, 0.8);
+                font-size: 0.9rem;
+                cursor: pointer;
+            }
+
+            /* Enlaces */
+            .auth-link {
+                color: rgba(255, 255, 255, 0.8);
+                text-decoration: none;
+                font-size: 0.9rem;
+                transition: all 0.3s ease;
+            }
+
+            .auth-link:hover {
+                color: white;
+                text-shadow: 0 0 10px rgba(255, 255, 255, 0.3);
+            }
+
+            /* Botón principal */
+            .auth-btn {
+                width: 100%;
+                padding: 16px;
+                border: none;
+                border-radius: 16px;
+                font-size: 1.1rem;
+                font-weight: 600;
+                cursor: pointer;
+                transition: all 0.3s ease;
+                position: relative;
+                overflow: hidden;
+                display: flex;
+                align-items: center;
+                justify-content: center;
+                gap: 12px;
+            }
+
+            .auth-btn-primary {
+                background: linear-gradient(135deg, rgba(255, 255, 255, 0.2), rgba(255, 255, 255, 0.1));
+                color: white;
+                border: 2px solid rgba(255, 255, 255, 0.3);
+                backdrop-filter: blur(15px);
+            }
+
+            .auth-btn-primary:hover:not(:disabled) {
+                background: linear-gradient(135deg, rgba(255, 255, 255, 0.3), rgba(255, 255, 255, 0.2));
+                border-color: rgba(255, 255, 255, 0.5);
+                transform: translateY(-2px);
+                box-shadow: 0 10px 30px rgba(0, 0, 0, 0.3);
+            }
+
+            .auth-btn:disabled {
+                opacity: 0.7;
+                cursor: not-allowed;
+                transform: none;
+            }
+
+            /* Spinner */
+            .auth-btn-spinner {
+                display: none;
+            }
+
+            .spinner {
+                width: 20px;
+                height: 20px;
+                border: 2px solid rgba(255, 255, 255, 0.3);
+                border-top: 2px solid white;
+                border-radius: 50%;
+                animation: spin 1s linear infinite;
+            }
+
+            @keyframes spin {
+                0% {
+                    transform: rotate(0deg);
+                }
+
+                100% {
+                    transform: rotate(360deg);
+                }
+            }
+
+            .auth-btn.loading .auth-btn-spinner {
+                display: block;
+            }
+
+            .auth-btn.loading .submit-text {
+                opacity: 0.8;
+            }
+
+            /* Alertas */
+            .auth-alert {
+                padding: 16px;
+                border-radius: 12px;
+                margin-bottom: 20px;
+                backdrop-filter: blur(10px);
+                border: 1px solid rgba(255, 255, 255, 0.2);
+            }
+
+            .auth-alert-error {
+                background: rgba(255, 107, 107, 0.2);
+                color: #ffebee;
+                border-color: rgba(255, 107, 107, 0.3);
+            }
+
+            .auth-alert-success {
+                background: rgba(76, 175, 80, 0.2);
+                color: #e8f5e8;
+                border-color: rgba(76, 175, 80, 0.3);
+            }
+
+            .btn-close {
+                background: none;
+                border: none;
+                color: inherit;
+                float: right;
+                font-size: 1.2rem;
+                cursor: pointer;
+            }
+
+            /* Responsive */
+            @media (max-width: 480px) {
+                .auth-card {
+                    padding: 30px 25px;
+                    margin: 10px;
+                    border-radius: 20px;
+                }
+
+                .auth-header h1 {
+                    font-size: 2rem;
+                }
+
+                .auth-form-row {
+                    flex-direction: column;
+                    align-items: flex-start;
+                    gap: 16px;
+                }
+            }
+
+            /* Partículas flotantes adicionales */
+            .floating-particle {
+                position: absolute;
+                width: 4px;
+                height: 4px;
+                background: rgba(255, 255, 255, 0.6);
+                border-radius: 50%;
+                animation: particle-float linear infinite;
+            }
+
+            .floating-particle:nth-child(1) {
+                left: 15%;
+                animation-duration: 12s;
+                animation-delay: 0s;
+            }
+
+            .floating-particle:nth-child(2) {
+                left: 85%;
+                animation-duration: 15s;
+                animation-delay: 3s;
+            }
+
+            .floating-particle:nth-child(3) {
+                left: 45%;
+                animation-duration: 18s;
+                animation-delay: 6s;
+            }
+
+            @keyframes particle-float {
+                0% {
+                    bottom: -10px;
+                    opacity: 0;
+                    transform: translateX(0) rotate(0deg);
+                }
+
+                10% {
+                    opacity: 1;
+                }
+
+                90% {
+                    opacity: 1;
+                }
+
+                100% {
+                    bottom: 100vh;
+                    opacity: 0;
+                    transform: translateX(30px) rotate(360deg);
+                }
+            }
+        </style>
+    </head>
+
+    <body>
+        <!-- Fondo del Acuario -->
+        <div class="aquarium-background"></div>
+
+        <!-- Ondas de agua -->
+        <div class="water-wave"></div>
+        <div class="water-wave"></div>
+        <div class="water-wave"></div>
+
+        <!-- Burbujas -->
+        <div class="bubble"></div>
+        <div class="bubble"></div>
+        <div class="bubble"></div>
+        <div class="bubble"></div>
+        <div class="bubble"></div>
+        <div class="bubble"></div>
+
+        <!-- Partículas flotantes -->
+        <div class="floating-particle"></div>
+        <div class="floating-particle"></div>
+        <div class="floating-particle"></div>
+
+        <!-- Rayos de luz -->
+        <div class="light-rays"></div>
+
+        <div class="auth-container">
+            <div class="auth-card auth-card-login">
+                <!-- Header -->
+                <div class="auth-header">
+                    <h1>Iniciar Sesión</h1>
+                    <p>
+                        ¿No tienes una cuenta?
+                        <a href="#register">Regístrate aquí</a>
+                    </p>
+                </div>
+
+                <!-- Alert Container -->
+                <div id="alert-container" aria-live="polite" aria-atomic="true">
+                    <!-- Flash messages aparecerían aquí -->
+                </div>
+
+                <!-- Login Form -->
+                <form id="loginForm" action="/login" method="POST" novalidate class="needs-validation" autocomplete="on"
+                    aria-label="Formulario de inicio de sesión">
+                    <!-- Email Field -->
+                    <div class="auth-form-group">
+                        <label for="email" class="auth-form-label">Correo electrónico <span
+                                class="text-red-500">*</span></label>
+                        <input type="email" class="auth-form-control" id="email" name="email" placeholder="tu@email.com"
+                            autofocus>
+                        <div class="auth-error-message js-error" style="display: none;"></div>
+                    </div>
+
+                    <!-- Password Field -->
+                    <div class="auth-form-group">
+                        <label for="password" class="auth-form-label">Contraseña <span
+                                class="text-red-500">*</span></label>
+                        <div class="relative">
+                            <input type="password" class="auth-form-control" id="password" name="password"
+                                placeholder="Tu contraseña">
+                            <button type="button" id="togglePassword" class="auth-password-toggle"
+                                aria-label="Mostrar contraseña">
+                                <i class="bi bi-eye"></i>
+                            </button>
+                        </div>
+                        <div class="auth-error-message js-error" style="display: none;"></div>
+                    </div>
+
+                    <!-- Remember Me & Forgot Password -->
+                    <div class="auth-form-row">
+                        <div class="auth-checkbox-group">
+                            <input type="checkbox" id="remember" name="remember" class="auth-checkbox">
+                            <label for="remember" class="auth-checkbox-label">Recordarme</label>
+                        </div>
+                        <a href="#forgot-password" class="auth-link">¿Olvidaste tu contraseña?</a>
+                    </div>
+
+                    <!-- Submit Button -->
+                    <div class="auth-form-group">
+                        <button type="submit" id="submitBtn" class="auth-btn auth-btn-primary"
+                            aria-describedby="submit-text">
+                            <span class="submit-text">Iniciar Sesión</span>
+                            <div class="auth-btn-spinner" style="display: none;">
+                                <div class="spinner"></div>
+                            </div>
+                        </button>
+                    </div>
+                </form>
+            </div>
+        </div>
+
+        <!-- JavaScript de validación (mantiene el mismo código que ya funcionaba) -->
+        <script>
+            document.addEventListener('DOMContentLoaded', function () {
+                console.log('🔧 Inicializando validación para login...');
+
+                const loginForm = document.getElementById('loginForm');
+                const submitBtn = document.getElementById('submitBtn');
+                const submitText = submitBtn.querySelector('.submit-text');
+                const togglePassword = document.getElementById('togglePassword');
+                const passwordInput = document.getElementById('password');
+                const emailInput = document.getElementById('email');
+
+                // Password toggle functionality
+                if (togglePassword && passwordInput) {
+                    togglePassword.addEventListener('click', function () {
+                        const type = passwordInput.getAttribute('type') === 'password' ? 'text' : 'password';
+                        passwordInput.setAttribute('type', type);
+
+                        const icon = this.querySelector('i');
+                        icon.classList.toggle('bi-eye');
+                        icon.classList.toggle('bi-eye-slash');
+                    });
+                }
+
+                // Función para mostrar errores JavaScript
+                function showFieldError(fieldName, message) {
+                    console.log('🚨 Mostrando error para:', fieldName, 'mensaje:', message);
+
+                    const input = loginForm.querySelector(`[name="${fieldName}"]`);
+                    if (!input) return;
+
+                    input.classList.add('is-invalid');
+
+                    const formGroup = input.closest('.auth-form-group');
+                    if (!formGroup) return;
+
+                    let errorDiv = formGroup.querySelector('.auth-error-message.js-error');
+
+                    if (!errorDiv) {
+                        errorDiv = document.createElement('div');
+                        errorDiv.className = 'auth-error-message js-error';
+
+                        const relativeDiv = input.parentNode.classList.contains('relative') ? input.parentNode : input;
+                        relativeDiv.parentNode.insertBefore(errorDiv, relativeDiv.nextSibling);
+                    }
+
+                    errorDiv.innerHTML = `<i class="bi bi-exclamation-circle" style="margin-right: 6px;"></i>${message}`;
+                    errorDiv.style.display = 'block';
+                    errorDiv.style.color = '#ff6b6b';
+                    errorDiv.style.fontSize = '0.875rem';
+                    errorDiv.style.marginTop = '0.25rem';
+                    errorDiv.style.fontWeight = '500';
+
+                    console.log('✅ Error mostrado para', fieldName);
+                }
+
+                // Función para limpiar errores JavaScript
+                function clearFieldError(fieldName) {
+                    const input = loginForm.querySelector(`[name="${fieldName}"]`);
+                    if (!input) return;
+
+                    input.classList.remove('is-invalid');
+
+                    const formGroup = input.closest('.auth-form-group');
+                    if (!formGroup) return;
+
+                    const jsErrorDiv = formGroup.querySelector('.auth-error-message.js-error');
+                    if (jsErrorDiv) {
+                        jsErrorDiv.textContent = '';
+                        jsErrorDiv.style.display = 'none';
+                    }
+
+                    console.log('✅ Error limpiado para', fieldName);
+                }
+
+                // Función para limpiar todos los errores JavaScript
+                function clearAllErrors() {
+                    const jsErrors = loginForm.querySelectorAll('.auth-error-message.js-error');
+                    jsErrors.forEach(errorDiv => {
+                        errorDiv.textContent = '';
+                        errorDiv.style.display = 'none';
+                    });
+
+                    const inputs = loginForm.querySelectorAll('.auth-form-control');
+                    inputs.forEach(input => {
+                        input.classList.remove('is-invalid');
+                    });
+                }
+
+                // Función para validar email
+                function isValidEmail(email) {
+                    const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+                    return emailRegex.test(email);
+                }
+
+                // Función para validar campo individual
+                function validateField(fieldName, value) {
+                    console.log('🔍 Validando campo:', fieldName);
+
+                    if (!value || value.trim() === '') {
+                        if (fieldName === 'email') {
+                            showFieldError(fieldName, 'El correo electrónico es requerido');
+                            return false;
+                        } else if (fieldName === 'password') {
+                            showFieldError(fieldName, 'La contraseña es requerida');
+                            return false;
+                        }
+                    }
+
+                    if (fieldName === 'email' && value) {
+                        if (!isValidEmail(value)) {
+                            showFieldError(fieldName, 'El correo electrónico no es válido');
+                            return false;
+                        }
+                        if (value.length > 100) {
+                            showFieldError(fieldName, 'El correo electrónico no puede exceder 100 caracteres');
+                            return false;
+                        }
+                    }
+
+                    if (fieldName === 'password' && value) {
+                        if (value.length < 6) {
+                            showFieldError(fieldName, 'La contraseña debe tener al menos 6 caracteres');
+                            return false;
+                        }
+                        if (value.length > 100) {
+                            showFieldError(fieldName, 'La contraseña no puede exceder 100 caracteres');
+                            return false;
+                        }
+                    }
+
+                    clearFieldError(fieldName);
+                    return true;
+                }
+
+                // Event listeners para validación en tiempo real
+                if (emailInput) {
+                    emailInput.addEventListener('focus', function () {
+                        clearFieldError('email');
+                    });
+
+                    emailInput.addEventListener('blur', function () {
+                        if (this.value.trim() !== '') {
+                            validateField('email', this.value);
+                        }
+                    });
+
+                    let emailTimeout;
+                    emailInput.addEventListener('input', function () {
+                        clearTimeout(emailTimeout);
+                        clearFieldError('email');
+
+                        emailTimeout = setTimeout(() => {
+                            if (this.value.trim() !== '') {
+                                validateField('email', this.value);
+                            }
+                        }, 500);
+                    });
+                }
+
+                if (passwordInput) {
+                    passwordInput.addEventListener('focus', function () {
+                        clearFieldError('password');
+                    });
+
+                    passwordInput.addEventListener('blur', function () {
+                        if (this.value !== '') {
+                            validateField('password', this.value);
+                        }
+                    });
+
+                    let passwordTimeout;
+                    passwordInput.addEventListener('input', function () {
+                        clearTimeout(passwordTimeout);
+                        clearFieldError('password');
+
+                        passwordTimeout = setTimeout(() => {
+                            if (this.value !== '') {
+                                validateField('password', this.value);
+                            }
+                        }, 500);
+                    });
+                }
+
+                // Form submission handling
+                if (loginForm) {
+                    loginForm.addEventListener('submit', function (e) {
+                        console.log('📝 Validando formulario de login...');
+
+                        clearAllErrors();
+
+                        const emailValue = emailInput ? emailInput.value.trim() : '';
+                        const passwordValue = passwordInput ? passwordInput.value : '';
+
+                        let isValid = true;
+
+                        if (!validateField('email', emailValue)) {
+                            isValid = false;
+                        }
+
+                        if (!validateField('password', passwordValue)) {
+                            isValid = false;
+                        }
+
+                        if (!isValid) {
+                            console.log('❌ Formulario inválido, previniendo envío');
+                            e.preventDefault();
+
+                            const firstInvalidInput = loginForm.querySelector('.is-invalid');
+                            if (firstInvalidInput) {
+                                firstInvalidInput.focus();
+                            }
+
+                            return false;
+                        }
+
+                        console.log('✅ Formulario válido, enviando...');
+
+                        if (submitBtn && submitText) {
+                            submitBtn.disabled = true;
+                            submitBtn.classList.add('loading');
+                            submitText.textContent = 'Iniciando sesión...';
+
+                            const spinner = submitBtn.querySelector('.auth-btn-spinner');
+                            if (spinner) {
+                                spinner.style.display = 'block';
+                            }
+                        }
+
+                        const formInputs = loginForm.querySelectorAll('input, button');
+                        formInputs.forEach(input => {
+                            if (input.type !== 'submit') {
+                                input.disabled = true;
+                            }
+                        });
+                    });
+                }
+
+                // Manejar errores de conexión/respuesta
+                window.addEventListener('beforeunload', function () {
+                    if (submitBtn && submitBtn.disabled) {
+                        submitBtn.disabled = false;
+                        submitBtn.classList.remove('loading');
+                        if (submitText) {
+                            submitText.textContent = 'Iniciar Sesión';
+                        }
+                    }
+                });
+
+                // Efecto adicional: crear más burbujas dinámicamente
+                function createBubble() {
+                    const bubble = document.createElement('div');
+                    bubble.className = 'bubble';
+
+                    // Posición aleatoria
+                    bubble.style.left = Math.random() * 100 + '%';
+                    bubble.style.width = (Math.random() * 20 + 10) + 'px';
+                    bubble.style.height = bubble.style.width;
+
+                    // Duración aleatoria
+                    bubble.style.animationDuration = (Math.random() * 5 + 6) + 's';
+                    bubble.style.animationDelay = Math.random() * 2 + 's';
+
+                    document.body.appendChild(bubble);
+
+                    // Remover la burbuja después de la animación
+                    setTimeout(() => {
+                        if (bubble.parentNode) {
+                            bubble.parentNode.removeChild(bubble);
+                        }
+                    }, 12000);
+                }
+
+                // Crear burbujas cada cierto tiempo
+                setInterval(createBubble, 3000);
+
+                console.log('✅ Validación de login inicializada correctamente');
+            });
+        </script>
+    </body>
+
+</html>

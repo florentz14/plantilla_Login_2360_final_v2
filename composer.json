@@ -1,0 +1,84 @@
+{
+  "name": "root/plantilla_login_2360_final",
+  "description": "Sistema PHP con Plates y Bramus/Router",
+  "type": "project",
+  "require": {
+    "php": "^8.3",
+    "bramus/router": "^1.6",
+    "dompdf/dompdf": "^3.1",
+    "firebase/php-jwt": "^6.4",
+    "guzzlehttp/psr7": "^2.5",
+    "illuminate/collections": "^11.0",
+    "illuminate/database": "^11.45.2",
+    "illuminate/hashing": "^11.46",
+    "illuminate/notifications": "^11.46",
+    "illuminate/support": "^11.46",
+    "laminas/laminas-diactoros": "^3.0",
+    "league/plates": "v3.x-dev",
+    "monolog/monolog": "^3.5",
+    "nesbot/carbon": "^3.0",
+    "phpmailer/phpmailer": "^6.9.1",
+    "psr/container": "^2.0",
+    "psr/http-message": "^2.0",
+    "psr/http-server-handler": "^1.0",
+    "psr/http-server-middleware": "^1.0",
+    "psr/simple-cache": "^3.0@dev",
+    "ramsey/uuid": "^4.7",
+    "vlucas/phpdotenv": "^5.6@dev"
+  },
+  "require-dev": {
+    "phpunit/phpunit": "^12.3",
+    "squizlabs/php_codesniffer": "^3.8"
+  },
+  "autoload": {
+    "psr-4": {
+      "App\\": "src/"
+    },
+    "files": [
+      "src/Helpers/app_helpers.php"
+    ]
+  },
+  "autoload-dev": {
+    "psr-4": {
+      "Tests\\": "tests/"
+    }
+  },
+  "authors": [
+    {
+      "name": "Florentino Baez",
+      "email": "florentino.baez@gmail.com"
+    }
+  ],
+  "minimum-stability": "stable",
+  "scripts": {
+    "test": "phpunit",
+    "check-style": "phpcs -p --standard=PSR12 src tests",
+    "fix-style": "phpcbf -p --standard=PSR12 src tests",
+    "generate-key": [
+      "php -r \"file_put_contents('.env', preg_replace('/APP_KEY=.*/s', 'APP_KEY=base64:'.base64_encode(random_bytes(32)), file_get_contents('.env')));\""
+    ],
+    "serve": [
+      "Composer\\Config::disableProcessTimeout",
+      "php -S localhost:8000 -t public"
+    ],
+    "serve-api": [
+      "Composer\\Config::disableProcessTimeout",
+      "php -S localhost:8000 -t public/api"
+    ],
+    "migrate": {
+      "create": "php vendor/bin/phinx create AddUsersTable",
+      "run": "php vendor/bin/phinx migrate"
+    },
+    "clear-routes": "php clear-routes.php",
+    "generate-routes": "php generate-routes.php",
+    "cache-routes": "php cache-routes.php"
+  },
+  "config": {
+    "sort-packages": true,
+    "optimize-autoloader": true,
+    "preferred-install": "dist",
+    "allow-plugins": {
+      "dealerdirect/phpcodesniffer-composer-installer": true
+    }
+  }
+}

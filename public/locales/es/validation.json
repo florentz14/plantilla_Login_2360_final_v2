@@ -1,0 +1,21 @@
+{
+  "required": "Este campo es requerido",
+  "email": "El correo electrónico no es válido",
+  "min_length": "Debe tener al menos {{min}} caracteres",
+  "max_length": "No puede exceder {{max}} caracteres",
+  "password_match": "Las contraseñas no coinciden",
+  "invalid_format": "El formato no es válido",
+  "invalid_date": "La fecha no es válida",
+  "expected_boolean": "Se esperaba un valor booleano",
+  "must_accept_terms": "Debes aceptar los términos y condiciones",
+  "invalid_phone": "El teléfono solo puede contener números, espacios, guiones y paréntesis",
+  "invalid_gender": "Selecciona un sexo válido",
+  "invalid_civil_status": "Selecciona un estado civil válido",
+  "cannot_be_null": "No puede ser nulo",
+  "values_must_match": "Los valores deben coincidir",
+  "must_be_at_least": "Debe ser al menos {{count}} {{unit}}",
+  "must_be_at_most": "Debe ser como máximo {{count}} {{unit}}",
+  "characters": "caracteres",
+  "date_must_be_before": "La fecha debe ser antes de {{date}}",
+  "date_must_be_after": "La fecha debe ser después de {{date}}"
+}
