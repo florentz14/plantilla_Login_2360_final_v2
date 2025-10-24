@@ -1,68 +1,128 @@
-# Sistema de Gestión Completo - Plantilla Login 2360
+# Sistema de Gestión - Plantilla Login 2360
 
 [![PHP Version](https://img.shields.io/badge/php-%5E8.3-8892BF.svg)](https://www.php.net/)
 [![License](https://img.shields.io/badge/license-MIT-green.svg)](LICENSE)
-[![Build Status](https://img.shields.io/badge/build-passing-brightgreen.svg)](https://github.com/yourusername/plantilla_login_2360_final)
-[![Documentation](https://img.shields.io/badge/docs-complete-blue.svg)](docs/)
+[![Tailwind CSS](https://img.shields.io/badge/Tailwind_CSS-3.4.1-38B2AC?logo=tailwind-css&logoColor=white)](https://tailwindcss.com/)
+[![Alpine.js](https://img.shields.io/badge/Alpine.js-3.14.9-8BC0D0?logo=alpine.js&logoColor=white)](https://alpinejs.dev/)
 
-Sistema completo de gestión empresarial desarrollado en PHP 8.3 con arquitectura MVC, incluyendo autenticación, autorización, gestión de usuarios, sistema de roles y permisos, y una interfaz moderna construida con Tailwind CSS y Alpine.js.
+Sistema de gestión desarrollado con PHP 8.3, que utiliza una arquitectura basada en componentes con Plates PHP como motor de plantillas y Bramus Router para el enrutamiento. Incluye autenticación JWT, gestión de usuarios, y una interfaz moderna construida con Tailwind CSS y Alpine.js.
 
 ## 🚀 Características Principales
 
 ### 🔐 Autenticación y Seguridad
+- Autenticación basada en JWT (JSON Web Tokens)
+- Sistema de roles y permisos
+- Validación de formularios del lado del servidor
+- Protección contra XSS y CSRF
+- Sanitización de entradas de usuario
+- Encriptación de datos sensibles
 
-- **Autenticación segura** con JWT (JSON Web Tokens)
-- **Sistema de roles y permisos** completo con gestión granular
-- **Protección CSRF** integrada en todos los formularios
-- **Validación de formularios** en tiempo real con feedback visual
-- **Sesiones seguras** con manejo avanzado y expiración automática
-- **Rate limiting** para protección contra ataques de fuerza bruta
-- **Sanitización de datos** en todas las entradas del usuario
+### 🌐 Frontend Moderno
+- Interfaz construida con Tailwind CSS 3.4.1
+- Componentes interactivos con Alpine.js 3.15.0
+- Diseño responsive y mobile-first
+- Animaciones con AOS (Animate On Scroll)
+- Internacionalización (i18n) con soporte para múltiples idiomas
+- Gráficos y visualización de datos
 
-### 👥 Gestión de Usuarios y RRHH
+### 🛠️ Tecnologías Principales
 
-- **Gestión completa de usuarios** con perfiles detallados
-- **Sistema de roles** (Admin, Usuario, Moderador) con permisos específicos
-- **Estructura organizacional** con departamentos y posiciones
-- **Gestión de grupos** de usuarios y certificaciones
-- **Perfiles de usuario** con información personal y profesional
-- **Sistema de direcciones** y datos de contacto
-- **Importación/Exportación** de datos de usuarios
+#### Backend
+- PHP 8.3+
+- Plates PHP (Motor de plantillas)
+- Bramus Router (Enrutamiento)
+- Illuminate/Database (ORM Eloquent)
+- Firebase JWT (Autenticación)
+- PHPMailer (Envío de correos)
+- Monolog (Manejo de logs)
 
-### 📊 Dashboards y Reportes
+#### Frontend
+- Tailwind CSS 3.4.1
+- Alpine.js 3.15.0
+- Vite (Bundler)
+- Axios (Peticiones HTTP)
+- Flatpickr (Selector de fechas)
+- Choices.js (Selects avanzados)
+- AOS (Animaciones)
 
-- **Múltiples dashboards** especializados (Principal, Usuarios, Proyectos, Tareas)
-- **Métricas en tiempo real** con gráficos interactivos
-- **Sistema de reportes** con filtros avanzados
-- **Estadísticas detalladas** por usuario, departamento y proyecto
-- **Exportación de datos** en múltiples formatos
+## 🚀 Instalación Rápida
 
-### 🌐 Internacionalización (i18n)
+1. **Requisitos previos**
+   - PHP 8.3 o superior
+   - Composer
+   - Node.js 18+
+   - MySQL 5.7+ o MariaDB 10.3+
 
-- **Soporte multiidioma** completo (ES, EN, FR, PT)
-- **Sistema de traducciones** dinámico con archivos JSON
-- **Validaciones localizadas** según el idioma del usuario
-- **Mensajes de error** en múltiples idiomas
-- **Detección automática** del idioma del navegador
+2. **Instalación**
+   ```bash
+   # Clonar el repositorio
+   git clone https://github.com/florentz14/plantilla_Login_2360_final_v2.git
+   cd plantilla_Login_2360_final_v2
 
-### 🎨 Interfaz de Usuario Moderna
+   # Instalar dependencias de PHP
+   composer install
 
-- **Diseño responsivo** con Tailwind CSS y mobile-first
-- **Componentes reutilizables** (Tabla, Select, Formularios, Cards)
-- **Animaciones fluidas** con AOS (Animate On Scroll)
-- **Efectos visuales** avanzados (Glassmorphism, Gradientes)
-- **UX optimizada** con feedback visual y transiciones suaves
-- **Sidebar inteligente** con navegación contextual
-- **Breadcrumbs dinámicos** para mejor navegación
+   # Instalar dependencias de Node.js
+   npm install
 
-### 🛠️ Tecnologías y Herramientas
+   # Copiar archivo de configuración
+   cp .env.example .env
+   
+   # Generar clave de aplicación
+   php -r "file_put_contents('.env', str_replace('APP_KEY=', 'APP_KEY='.bin2hex(random_bytes(32)), file_get_contents('.env')));"
+   
+   # Configurar base de datos en .env
+   # DB_CONNECTION=mysql
+   # DB_HOST=127.0.0.1
+   # DB_PORT=3306
+   # DB_DATABASE=nombre_base_datos
+   # DB_USERNAME=usuario
+   # DB_PASSWORD=contraseña
 
-- **Backend**: PHP 8.3, Eloquent ORM, Bramus Router
-- **Frontend**: Tailwind CSS, Alpine.js, SweetAlert2
-- **Base de datos**: MySQL/MariaDB con migraciones
-- **Templates**: Plates PHP con componentes reutilizables
-- **Build Tools**: Vite, Composer, npm
-- **APIs**: RESTful con autenticación JWT
+   # Ejecutar migraciones
+   php vendor/bin/phinx migrate
+
+   # Compilar assets
+   npm run build
+   ```
+
+## 🏗️ Estructura del Proyecto
+
+```
+plantilla_Login_2360_final_v2/
+├── config/               # Archivos de configuración
+├── database/             # Migraciones y seeds
+├── docs/                 # Documentación
+├── lang/                 # Archivos de idioma
+│   ├── en/              # Inglés
+│   ├── es/              # Español
+│   ├── fr/              # Francés
+│   └── pt/              # Portugués
+├── public/              # Archivos públicos
+│   ├── assets/         # Recursos compilados
+│   └── index.php       # Punto de entrada
+├── src/                 # Código fuente de la aplicación
+│   ├── Controllers/    # Controladores
+│   ├── Models/         # Modelos
+│   ├── Middleware/     # Middleware
+│   └── Helpers/        # Funciones de ayuda
+├── storage/            # Archivos generados
+└── tests/              # Pruebas automatizadas
+```
+
+## 📝 Licencia
+
+Este proyecto está bajo la licencia MIT. Ver el archivo [LICENSE](LICENSE) para más detalles.
+
+## 👥 Contribución
+
+Las contribuciones son bienvenidas. Por favor, lee las [guías de contribución](CONTRIBUTING.md) antes de enviar un pull request.
+
+## 📧 Contacto
+
+Florentino Baez - [florentino.baez@gmail.com](mailto:florentino.baez@gmail.com)
+
+Enlace del proyecto: [https://github.com/florentz14/plantilla_Login_2360_final_v2](https://github.com/florentz14/plantilla_Login_2360_final_v2)
 - **Herramientas**: Flatpickr, Fuse.js, Chart.js
 
 ## 📋 Requisitos del Sistema
